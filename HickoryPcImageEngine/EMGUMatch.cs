@@ -9,12 +9,12 @@ namespace HickoryPc.ImageEngine
 {
     class EMGUMatch
     {
-        private static NLog.Logger log = NLog.LogManager.GetCurrentClassLogger();
+        private static readonly Serilog.ILogger log = Serilog.Log.ForContext<EMGUMatch>();
 
         public bool MatchTest(Bitmap subjectImage, Bitmap templateImage, Double matchPercent)
         {
-            Image<Bgr, Byte> subject = new Image<Bgr, Byte>(subjectImage);
-            Image<Bgr, Byte> template = new Image<Bgr, Byte>(templateImage);
+            Image<Bgr, Byte> subject = subjectImage.ToImage<Bgr, Byte>();
+            Image<Bgr, Byte> template = templateImage.ToImage<Bgr, Byte>();
 
             return _DoMatch(subject, template, matchPercent);
         }
@@ -29,8 +29,8 @@ namespace HickoryPc.ImageEngine
 
         public TemplateMatchResult GetSimilarity(Bitmap subjectImage, Bitmap templateImage)
         {
-            Image<Bgr, Byte> subject = new Image<Bgr, Byte>(subjectImage);
-            Image<Bgr, Byte> template = new Image<Bgr, Byte>(templateImage);
+            Image<Bgr, Byte> subject = subjectImage.ToImage<Bgr, Byte>();
+            Image<Bgr, Byte> template = templateImage.ToImage<Bgr, Byte>();
             return GetSimilarity(subject, template);
         }
 

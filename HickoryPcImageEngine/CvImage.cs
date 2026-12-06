@@ -29,7 +29,7 @@ namespace HickoryPc.ImageEngine
 
         public CvImage(System.Drawing.Image image)
         {
-            Image = new Image<Rgb, byte>((Bitmap)image);
+            Image = ((Bitmap)image).ToImage<Rgb, byte>();
             LicenseManager.Demand();
         }
 
@@ -103,7 +103,7 @@ namespace HickoryPc.ImageEngine
         /// </summary>
         public void CorrectOrientation(CCGOCR ocr)
         {
-            var orientation = ocr.GetImageOrientation(Image.Bitmap);
+            var orientation = ocr.GetImageOrientation(Image.ToBitmap());
             switch (orientation)
             {
                 case Orientation.PageDown:
@@ -458,7 +458,7 @@ namespace HickoryPc.ImageEngine
         /// <param name="iterations"></param>
         public void ErodeHorizontal(int iterations)
         {
-            var eroder = CvInvoke.GetStructuringElement(ElementShape.Rectangle, new Size(5, 1), new Point(-1, -1));
+            var eroder = CvInvoke.GetStructuringElement(MorphShapes.Rectangle, new Size(5, 1), new Point(-1, -1));
             var output = Image.CopyBlank();
             CvInvoke.Erode(Image, output, eroder, new Point(-1, -1), iterations, BorderType.Constant, new MCvScalar(0));
             Image = output;
@@ -470,7 +470,7 @@ namespace HickoryPc.ImageEngine
         /// <param name="iterations"></param>
         public void ErodeRight(int iterations)
         {
-            var eroder = CvInvoke.GetStructuringElement(ElementShape.Rectangle, new Size(5, 1), new Point(4, 0));
+            var eroder = CvInvoke.GetStructuringElement(MorphShapes.Rectangle, new Size(5, 1), new Point(4, 0));
             var output = Image.CopyBlank();
             CvInvoke.Erode(Image, output, eroder, new Point(4, 0), iterations, BorderType.Constant, new MCvScalar(255, 255, 255));
             Image = output;
@@ -482,7 +482,7 @@ namespace HickoryPc.ImageEngine
         /// <param name="iterations"></param>
         public void ErodeVertical(int iterations)
         {
-            var eroder = CvInvoke.GetStructuringElement(ElementShape.Rectangle, new Size(1, 5), new Point(-1, -1));
+            var eroder = CvInvoke.GetStructuringElement(MorphShapes.Rectangle, new Size(1, 5), new Point(-1, -1));
             var output = Image.CopyBlank();
             CvInvoke.Erode(Image, output, eroder, new Point(-1, -1), iterations, BorderType.Constant, new MCvScalar(0));
             Image = output;
@@ -494,7 +494,7 @@ namespace HickoryPc.ImageEngine
         /// <param name="iterations"></param>
         public void ErodeDown(int iterations)
         {
-            var eroder = CvInvoke.GetStructuringElement(ElementShape.Rectangle, new Size(1, 5), new Point(0, 4));
+            var eroder = CvInvoke.GetStructuringElement(MorphShapes.Rectangle, new Size(1, 5), new Point(0, 4));
             var output = Image.CopyBlank();
             CvInvoke.Erode(Image, Image, eroder, new Point(0, 4), iterations, BorderType.Default, new MCvScalar(60));
             //Image = output;
@@ -540,7 +540,7 @@ namespace HickoryPc.ImageEngine
         {
             using (System.IO.MemoryStream ms = new System.IO.MemoryStream())
             {
-                Image.Bitmap.Save(ms, System.Drawing.Imaging.ImageFormat.Png);
+                Image.ToBitmap().Save(ms, System.Drawing.Imaging.ImageFormat.Png);
                 byte[] byteImage = ms.ToArray();
                 return Convert.ToBase64String(byteImage); //Get Base64
             }

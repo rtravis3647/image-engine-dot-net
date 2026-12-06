@@ -10,7 +10,7 @@ namespace HickoryPc.ImageEngine.Extractors
     public abstract class FileExtractor : IDisposable
     {
         // logger
-        protected static NLog.Logger log = NLog.LogManager.GetCurrentClassLogger();
+        protected static readonly Serilog.ILogger log = Serilog.Log.ForContext<FileExtractor>();
 
         #region Events
         /// <summary>

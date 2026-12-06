@@ -30,8 +30,8 @@ namespace HickoryPc.ImageEngine
         /// <returns></returns>
         public TemplateMatchResult GetSimilarity(Bitmap scene, Bitmap obj)
         {
-            using (Image<Gray, Byte> subject = new Image<Gray, Byte>(scene))
-            using (Image<Gray, Byte> template = new Image<Gray, Byte>(obj))
+            using (Image<Gray, Byte> subject = scene.ToImage<Gray, Byte>())
+            using (Image<Gray, Byte> template = obj.ToImage<Gray, Byte>())
             {
                 return GetSimilarity(subject, template);
             }
@@ -86,7 +86,7 @@ namespace HickoryPc.ImageEngine
                     Image<Gray, byte> newImage = null;
                     using (Bitmap bmp = new Bitmap(outputWidth, outputHeight))
                     {
-                        newImage = new Image<Gray, byte>(bmp);
+                        newImage = bmp.ToImage<Gray, byte>();
                     }
 
 
@@ -332,7 +332,7 @@ namespace HickoryPc.ImageEngine
         /// <returns></returns>
         public double WhitePixelPercent(Image image)
         {
-            Image<Gray, byte> cvImage = new Image<Gray, byte>((Bitmap)image);
+            Image<Gray, byte> cvImage = ((Bitmap)image).ToImage<Gray, byte>();
 
             int whitePixels = cvImage.CountNonzero()[0];
 

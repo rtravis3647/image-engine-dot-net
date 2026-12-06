@@ -22,7 +22,8 @@ namespace HickoryPc.ImageEngine
             }
         }
 
-        public Pdf(string fileName) : base(fileName)
+        public Pdf(string fileName, Microsoft.Extensions.Logging.ILogger<MultipleImageFile>? logger = null)
+            : base(fileName, logger ?? Microsoft.Extensions.Logging.Abstractions.NullLogger<MultipleImageFile>.Instance)
         {
             _pageCount = PdfExtractor.CountPages(fileName);
         }

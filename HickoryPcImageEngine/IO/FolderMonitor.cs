@@ -19,7 +19,7 @@ namespace HickoryPc.ImageEngine.IO
         public string WatchFilter { get; private set; }
 
         // set logger
-        private static NLog.Logger log = NLog.LogManager.GetCurrentClassLogger();
+        private static readonly Serilog.ILogger log = Serilog.Log.ForContext<FolderMonitor>();
 
         // events
         public delegate void FileHandler(FileInfo file);

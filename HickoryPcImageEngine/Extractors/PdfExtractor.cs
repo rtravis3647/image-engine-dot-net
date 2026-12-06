@@ -79,7 +79,6 @@ namespace HickoryPc.ImageEngine.Extractors
             List<string> output = new List<string>();
 
             int xDpi = 200;
-            int yDpi = 200;
 
             OnExtractionStart();
 
@@ -89,7 +88,7 @@ namespace HickoryPc.ImageEngine.Extractors
                 string pageFilePath = string.Format("{0}\\{1}_{2}.png", outputPath, _file.Name, pageNumber);
 
                 // rasterize the page
-                Image img = _rasterizer.GetPage(xDpi, yDpi, pageNumber);
+                Image img = _rasterizer.GetPage(xDpi, pageNumber);
 
                 // save it and add to output list
                 img.Save(pageFilePath, ImageFormat.Png);

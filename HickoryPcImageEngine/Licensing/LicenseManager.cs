@@ -35,6 +35,7 @@ EUzNqTxdKXKsntlO6ELEu43Znwo/2/CH8WDJ8iRZmjP9AgMBAAE=
         private static DateTime _nextCheckUtc = DateTime.MinValue;
         private static bool _initialized = false;
         private static object _lock = new object();
+        private static readonly Serilog.ILogger _logger = Serilog.Log.ForContext(typeof(LicenseManager));
 
         public static void Initialize(string licenseFilePath,string machineId, string licenseServer)
         {
